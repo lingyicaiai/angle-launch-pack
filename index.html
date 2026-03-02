@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angle Launch Pack</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;line-height:1.5}
+    textarea,input,select{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px}
+    button{padding:10px 14px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer}
+    pre{background:#f6f8fa;padding:12px;border-radius:8px;white-space:pre-wrap}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  </style>
+</head>
+<body>
+  <h1>Angle Launch Pack</h1>
+  <p>输入产品信息，一键生成：发布清单、文案钩子、风险与回滚。</p>
+  <label>产品名</label><input id="name" placeholder="例如：Launch Checkpoint Copilot" />
+  <label>一句话价值</label><input id="value" placeholder="例如：帮助独立开发者在90分钟内准备上线发布包" />
+  <div class="grid">
+    <div><label>渠道</label><select id="channel"><option>Product Hunt</option><option>Reddit</option><option>X</option></select></div>
+    <div><label>目标用户</label><input id="user" placeholder="独立开发者/小团队" /></div>
+  </div>
+  <label>差异化（逗号分隔）</label><input id="diff" placeholder="极速生成, 风险回滚模板, 多渠道文案" />
+  <button onclick="gen()">生成发布包</button>
+  <h3>输出</h3>
+  <pre id="out">等待生成...</pre>
+<script>
+function gen(){
+  const name=v('name'),value=v('value'),channel=v('channel'),user=v('user'),diff=v('diff').split(',').map(s=>s.trim()).filter(Boolean);
+  const checklist=[
+    '确认落地页可访问（含移动端）',
+    '准备3张核心截图（首页/结果/差异化点）',
+    '设置反馈入口（邮箱/表单）',
+    '准备首发文案+评论区首条补充',
+    '上线后30分钟内手动回复首批评论'
+  ];
+  const hooks=[
+    `我们把「${name}」做成了发布当天就能用的最小闭环。`,
+    `不是再做一个工具，而是把「${channel}首发动作」压缩成一页执行。`,
+    `给${user}一个可直接复制的发布剧本，减少临场焦虑。`
+  ];
+  const risk=['Vercel/域名配置失败导致不可访问','文案无差异化导致点击低','收集反馈链路缺失'];
+  const rollback=['回滚到上一个稳定部署','降级为静态介绍页+等候名单','切换备用渠道先验证文案'];
+  const text = `# ${name}\n\n一句话价值：${value}\n目标渠道：${channel}\n目标用户：${user}\n\n差异化：\n- ${diff.join('\n- ')}\n\n发布清单：\n- ${checklist.join('\n- ')}\n\n文案钩子：\n- ${hooks.join('\n- ')}\n\n风险：\n- ${risk.join('\n- ')}\n\n回滚：\n- ${rollback.join('\n- ')}`;
+  document.getElementById('out').textContent=text;
+}
+function v(id){return document.getElementById(id).value.trim()}
+</script>
+</body>
+</html>
